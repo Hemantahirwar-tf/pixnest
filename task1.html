@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixNest</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #efefef;
+    }
+
+    header {
+      background-color: white;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      margin: 0;
+      color: #333;
+      font-size: 28px;
+    }
+
+    header p {
+      margin: 5px 0 0;
+      color: gray;
+      font-size: 14px;
+    }
+
+    .container {
+      column-count: 4;
+      column-gap: 15px;
+      padding: 20px;
+    }
+
+    .pin {
+      background-color: white;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      overflow: hidden;
+      break-inside: avoid;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .pin img {
+      width: 100%;
+      display: block;
+    }
+
+    .pin .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.4);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      opacity: 0;
+      transition: opacity 0.3s;
+      font-size: 18px;
+    }
+
+    .pin:hover .overlay {
+      opacity: 1;
+    }
+
+    .pin p {
+      padding: 10px;
+      margin: 0;
+      font-weight: bold;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) { .container { column-count: 3; } }
+    @media (max-width: 768px)  { .container { column-count: 2; } }
+    @media (max-width: 480px)  { .container { column-count: 1; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>PixNest</h1>
+    <p>Discover • Save • Inspire</p>
+  </header>
+
+  <div class="container" id="pinContainer"></div>
+
+  <script>
+    const container = document.getElementById("pinContainer");
+
+    // Generate random images using picsum.photos
+    function randomImage() {
+      const width = 300 + Math.floor(Math.random() * 100);
+      const height = 300 + Math.floor(Math.random() * 200);
+      return `https://picsum.photos/${width}/${height}?random=${Math.random()}`;
+    }
+
+    function createPin() {
+      const pin = document.createElement("div");
+      pin.className = "pin";
+
+      const img = document.createElement("img");
+      img.src = randomImage();
+
+      const overlay = document.createElement("div");
+      overlay.className = "overlay";
+      overlay.innerText = "Save";
+
+      const caption = document.createElement("p");
+      caption.innerText = "Creative Idea";
+
+      pin.appendChild(img);
+      pin.appendChild(overlay);
+      pin.appendChild(caption);
+
+      container.appendChild(pin);
+    }
+
+    // Load initial pins
+    for (let i = 0; i < 20; i++) createPin();
+
+    // Infinite scroll
+    window.addEventListener("scroll", () => {
+      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 100) {
+        for (let i = 0; i < 10; i++) createPin();
+      }
+    });
+  </script>
+
+</body>
+</html>
